@@ -38,7 +38,7 @@ public class LRUCache<K, V> {
         tail.prev = head;
     }
 
-    public V get(K key) {
+    public synchronized V get(K key) {
         if (key == null) throw new IllegalArgumentException("Key cannot be null");
 
         Node<K, V> node = map.get(key);
@@ -53,7 +53,7 @@ public class LRUCache<K, V> {
         return node.value;
     }
 
-    public void put(K key, V value) {
+    public synchronized void put(K key, V value) {
         if (key == null || value == null)
             throw new IllegalArgumentException("Key and value cannot be null");
 
